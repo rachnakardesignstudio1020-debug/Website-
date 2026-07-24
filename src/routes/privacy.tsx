@@ -16,10 +16,10 @@ export const Route = createFileRoute("/privacy")({
         content:
           "Learn how Rachnakar Design Studio handles privacy, cookies, enquiries, and personal data.",
       },
-      { property: "og:url", content: "https://rachnakar.studio/privacy" },
+      { property: "og:url", content: "https://rachnakardesignstudio.com/privacy" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://rachnakar.studio/privacy" }],
+    links: [{ rel: "canonical", href: "https://rachnakardesignstudio.com/privacy" }],
   }),
   component: PrivacyPage,
 });
@@ -156,13 +156,13 @@ function PrivacyPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: "Privacy Policy",
-            url: "https://rachnakar.studio/privacy",
+            url: "https://rachnakardesignstudio.com/privacy",
             description:
               "Privacy policy for Rachnakar Design Studio covering data collection, cookies, enquiries, analytics, and user rights.",
             publisher: {
               "@type": "Organization",
               name: "Rachnakar Design Studio",
-              url: "https://rachnakar.studio",
+              url: "https://rachnakardesignstudio.com",
             },
           }),
         }}

@@ -16,10 +16,10 @@ export const Route = createFileRoute("/terms")({
         content:
           "Read the terms governing CNC design services, custom design commissions, and design file sales from Rachnakar Design Studio.",
       },
-      { property: "og:url", content: "https://rachnakar.studio/terms" },
+      { property: "og:url", content: "https://rachnakardesignstudio.com/terms" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://rachnakar.studio/terms" }],
+    links: [{ rel: "canonical", href: "https://rachnakardesignstudio.com/terms" }],
   }),
   component: TermsPage,
 });
@@ -169,13 +169,13 @@ function TermsPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: "Terms of Service",
-            url: "https://rachnakar.studio/terms",
+            url: "https://rachnakardesignstudio.com/terms",
             description:
               "Terms of service for Rachnakar Design Studio covering design services, custom CNC commissions, design file sales, and delivery.",
             publisher: {
               "@type": "Organization",
               name: "Rachnakar Design Studio",
-              url: "https://rachnakar.studio",
+              url: "https://rachnakardesignstudio.com",
             },
           }),
         }}

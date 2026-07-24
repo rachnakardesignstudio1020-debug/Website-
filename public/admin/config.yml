@@ -3,11 +3,15 @@ backend:
   name: github
   repo: alexmkr-79/rds-dep
   branch: main
-  base_url: https://rachnakardesignstudio.pages.dev
+  base_url: https://rachnakardesignstudio.com
   auth_endpoint: /api/auth
   # For local development you may use:
   # name: git-gateway
   # branch: main
+
+site_url: https://rachnakardesignstudio.com
+display_url: https://rachnakardesignstudio.com
+logo_url: /logo.png
 
 media_folder: "public/uploads"
 public_folder: "/uploads"

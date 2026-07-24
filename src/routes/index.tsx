@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:title", content: "Rachnakar Design Studio" },
       { property: "og:description", content: "Premium CNC design — carving, cutting, engraving." },
-      { property: "og:url", content: "https://rachnakar.studio/" },
+      { property: "og:url", content: "https://rachnakardesignstudio.com/" },
     ],
-    links: [{ rel: "canonical", href: "https://rachnakar.studio/" }],
+    links: [{ rel: "canonical", href: "https://rachnakardesignstudio.com/" }],
   }),
   component: Home,
 });

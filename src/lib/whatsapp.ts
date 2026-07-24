@@ -1,5 +1,5 @@
 export const WHATSAPP_NUMBER = "919284400646";
-export const SITE_DOMAIN = "https://rachnakar.studio";
+export const SITE_DOMAIN = "https://rachnakardesignstudio.com";
 
 export function whatsappUrl(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

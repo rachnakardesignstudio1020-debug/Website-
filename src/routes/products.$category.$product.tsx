@@ -20,7 +20,7 @@ export const Route = createFileRoute("/products/$category/$product")({
       links: [
         {
           rel: "canonical",
-          href: `https://rachnakar.studio/products/${params.category}/${params.product}`,
+          href: `https://rachnakardesignstudio.com/products/${params.category}/${params.product}`,
         },
       ],
     };

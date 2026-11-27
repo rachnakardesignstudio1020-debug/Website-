@@ -49,8 +49,8 @@ function TermsPage() {
             below.
           </p>
           <div className="mt-8 rounded-2xl border border-border/50 bg-background/70 p-5 text-sm text-cream/80">
-            <p className="font-medium text-cream">Effective date: 2 July 2026</p>
-            <p className="mt-2">Contact: hello@rachnakar.studio · +91 92844 00646</p>
+            <p className="font-medium text-cream">Effective date: 01 December 2026</p>
+            <p className="mt-2">Contact: rachnakardesignstudio1020@gmail.com · +91 92844 00646</p>
           </div>
         </div>
 
@@ -131,7 +131,12 @@ function TermsPage() {
             <h2 className="font-display text-2xl text-cream">Governing law</h2>
             <p>
               These terms are governed by the laws of India, and disputes shall be subject to the
-              jurisdiction of the courts in Pune, Maharashtra, India.
+              jurisdiction of the courts in Pune, Maharashtra, India. 
+              
+              For Data Related Grievance - 
+              Aakash Ashok Aamle (Data Protection officer)
+              +91 77189 95120 or
+              Reachout at rachnakardesignstudio1020@gmail.com we may contact you within 30 days. 
             </p>
           </section>
 
@@ -151,10 +156,10 @@ function TermsPage() {
               </a>{" "}
               or email us at{" "}
               <a
-                href="mailto:hello@rachnakar.studio"
+                href="mailto:rachnakardesignstudio1020@gmail.com"
                 className="text-copper-light hover:text-cream"
               >
-                hello@rachnakar.studio
+                rachnakardesignstudio1020@gmail.com
               </a>
               .
             </p>

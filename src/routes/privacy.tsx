@@ -49,8 +49,8 @@ function PrivacyPage() {
             our website.
           </p>
           <div className="mt-8 rounded-2xl border border-border/50 bg-background/70 p-5 text-sm text-cream/80">
-            <p className="font-medium text-cream">Effective date: 2 July 2026</p>
-            <p className="mt-2">Contact: hello@rachnakar.studio · +91 92844 00646</p>
+            <p className="font-medium text-cream">Effective date: 1 December 2026</p>
+            <p className="mt-2">Contact: rachnakardesignstudio1020@gmail.com · +91 92844 00646</p>
           </div>
         </div>
 
@@ -115,7 +115,7 @@ function PrivacyPage() {
               withdraw consent for certain processing activities where applicable. To do so, contact
               us at
               <a
-                href="mailto:hello@rachnakar.studio"
+                href="mailto:rachnakardesignstudio1020@gmail.com"
                 className="text-copper-light hover:text-cream"
               >
                 hello@rachnakar.studio
@@ -138,10 +138,10 @@ function PrivacyPage() {
               </a>{" "}
               or email us at{" "}
               <a
-                href="mailto:hello@rachnakar.studio"
+                href="mailto:rachnakardesignstudio1020@gmail.com"
                 className="text-copper-light hover:text-cream"
               >
-                hello@rachnakar.studio
+                rachnakardesignstudio1020@gmail.com
               </a>
               .
             </p>

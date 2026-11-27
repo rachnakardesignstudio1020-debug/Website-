@@ -112,13 +112,14 @@ function PrivacyPage() {
             <h2 className="font-display text-2xl text-cream">Your rights</h2>
             <p>
               You may request access to, correction of, or deletion of your personal information, or
-              withdraw consent for certain processing activities where applicable. To do so, contact
+              withdraw consent for certain processing activities where applicable. 
+              Aakash Ashok Aamle (Data Protection officer) +91 77189 95120 or To do so, contact
               us at
               <a
                 href="mailto:rachnakardesignstudio1020@gmail.com"
                 className="text-copper-light hover:text-cream"
               >
-                hello@rachnakar.studio
+                rachnakardesignstudio1020@gmail.com
               </a>
               .
             </p>

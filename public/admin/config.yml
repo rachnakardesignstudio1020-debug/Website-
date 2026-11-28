@@ -3,9 +3,6 @@ backend:
   name: github
   repo: rachnakardesignstudio1020-debug/Website-
   branch: main
-  # For local development you may use:
-  # name: git-gateway
-  # branch: main
 
 site_url: https://rachnakardesignstudio.com
 display_url: https://rachnakardesignstudio.com
@@ -13,7 +10,6 @@ logo_url: /logo.png
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
-publish_mode: editorial_workflow
 
 collections:
   - name: settings
@@ -101,7 +97,7 @@ collections:
       - { name: name, label: Name, widget: string }
       - { name: description, label: Description, widget: text, required: false }
 
-    - name: products
+  - name: products
     label: Products
     folder: content/products
     create: true

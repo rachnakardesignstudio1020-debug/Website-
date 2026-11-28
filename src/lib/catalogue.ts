@@ -377,7 +377,93 @@ export const CATEGORIES: Category[] = [
   ),
 ];
 
-export const findCategory = (slug: string) => CATEGORIES.find((c) => c.slug === slug);
+type CmsProduct = {
+  name?: string;
+  category?: string;
+  image?: string;
+  extraImage1?: string;
+  extraImage2?: string;
+  extraImage3?: string;
+  description?: string;
+  price?: string;
+  specs?: string;
+  order?: number;
+};
+
+const cmsModules = import.meta.glob<{ default?: CmsProduct } & CmsProduct>(
+  "/content/products/*.json",
+  { eager: true },
+);
+
+const toSlug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+Object.entries(cmsModules).forEach(([path, mod]) => {
+  const data = mod.default ?? mod;
+  if (!data?.name || !data?.category) return;
+
+  const target = CATEGORIES.find(
+    (c) =>
+      c.slug === data.category ||
+      c.name.toLowerCase() === data.category?.toLowerCase(),
+  );
+  if (!target) return;
+
+  const fileSlug =
+    path.split("/").pop()?.replace(/\.json$/i, "") ?? toSlug(data.name);
+  const nameSlug = toSlug(data.name);
+  const gallery = [data.extraImage1, data.extraImage2, data.extraImage3].filter(
+    (u): u is string => Boolean(u),
+  );
+
+  const existing = target.products.find(
+    (p) =>
+      p.slug === fileSlug ||
+      p.slug === nameSlug ||
+      toSlug(p.name) === nameSlug,
+  );
+
+  if (existing) {
+    if (data.image) existing.image = data.image;
+    if (gallery.length) existing.gallery = gallery;
+    if (data.description) existing.description = data.description;
+    if (data.price) existing.price = data.price;
+    if (data.specs) existing.material = data.specs;
+  } else {
+    target.products.splice(1, 0, {
+      slug: fileSlug,
+      name: data.name,
+      description:
+        data.description ||
+        `Premium CNC-ready ${target.name.toLowerCase()} design — ${data.name}. Crafted for precision routing on wood, MDF, plywood and acrylic.`,
+      formats: FORMATS,
+      difficulty: "Intermediate",
+      productId: `${target.slug.slice(0, 4).toUpperCase()}-CMS-${String(
+        target.products.length + 1,
+      ).padStart(3, "0")}`,
+      material: data.specs || "MDF / Teak / Plywood",
+      image: data.image,
+      gallery: gallery.length ? gallery : undefined,
+      price: data.price,
+      tags: [target.slug],
+    });
+  }
+});
+
+export function optimizeImg(src?: string, width = 900): string | undefined {
+  if (!src) return undefined;
+  if (import.meta.env.PROD && src.startsWith("/uploads/")) {
+    return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&q=80`;
+  }
+  return src;
+}
+
+export const findCategory = (slug: string) =>
+  CATEGORIES.find((c) => c.slug === slug);
+
 export const findProduct = (categorySlug: string, productSlug: string) => {
   const c = findCategory(categorySlug);
   if (!c) return null;
@@ -386,4 +472,6 @@ export const findProduct = (categorySlug: string, productSlug: string) => {
 };
 
 export const allProducts = () =>
-  CATEGORIES.flatMap((c) => c.products.map((p) => ({ category: c, product: p })));
+  CATEGORIES.flatMap((c) =>
+    c.products.map((p) => ({ category: c, product: p })),
+  );

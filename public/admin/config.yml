@@ -101,19 +101,42 @@ collections:
       - { name: name, label: Name, widget: string }
       - { name: description, label: Description, widget: text, required: false }
 
-  - name: products
+    - name: products
     label: Products
     folder: content/products
     create: true
+    format: json
+    extension: json
     slug: "{{slug}}"
     fields:
       - { name: name, label: Product Name, widget: string }
-      - { name: category, label: Category, widget: string, required: false }
-      - { name: image, label: Product Image, widget: image }
-      - { name: description, label: Short Description, widget: text }
-      - { name: price, label: Price, widget: string }
-      - { name: specs, label: Specifications, widget: text, required: false }
-      - { name: order, label: Order, widget: number, default: 1 }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - { label: "Main Single Doors", value: "main-single-doors" }
+          - { label: "Double Main Doors", value: "double-main-doors" }
+          - { label: "Bed Headboards & Legboards", value: "bed-headboards-legboards" }
+          - { label: "Temple & Mandir Backdrops", value: "temple-mandir-backdrops" }
+          - { label: "Mandir Arches & Pillars", value: "mandir-arches-pillars" }
+          - { label: "Sofa & Couch Carvings", value: "sofa-couch-carvings" }
+          - { label: "Dining Tables & Chairs", value: "dining-tables-chairs" }
+          - { label: "2D/2.5D Jali & Partition Screens", value: "2d-jali-partitions" }
+          - { label: "3D Wall Panels & Wave Textures", value: "3d-wall-panels" }
+          - { label: "Ceiling Roses & Mandalas", value: "ceiling-roses-mandalas" }
+          - { label: "Corner Ornaments & Brackets", value: "corner-ornaments-brackets" }
+          - { label: "Running Borders & Moldings", value: "running-borders-moldings" }
+          - { label: "Mirror & Photo Frames", value: "mirror-photo-frames" }
+          - { label: "Wardrobe & Cabinet Shutter Panels", value: "wardrobe-cabinet-shutters" }
+          - { label: "3D God Statues & Religious Reliefs", value: "3d-god-statues" }
+      - { name: image, label: Main Product Image, widget: image }
+      - { name: extraImage1, label: Extra Photo 1 (Optional), widget: image, required: false }
+      - { name: extraImage2, label: Extra Photo 2 (Optional), widget: image, required: false }
+      - { name: extraImage3, label: Extra Photo 3 (Optional), widget: image, required: false }
+      - { name: description, label: Short Description, widget: text, required: false }
+      - { name: price, label: Price, widget: string, required: false }
+      - { name: specs, label: Material / Specifications, widget: text, required: false }
+      - { name: order, label: Order, widget: number, default: 1, required: false }
 
   - name: portfolio
     label: Portfolio

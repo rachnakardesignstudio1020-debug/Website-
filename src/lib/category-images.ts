@@ -1,3 +1,6 @@
+/// <reference types="vite/client" />
+
+import { optimizeImg } from "@/lib/catalogue";
 import mainSingle from "@/assets/cat/main-single-doors.jpg";
 import doubleDoors from "@/assets/cat/double-main-doors.jpg";
 import bed from "@/assets/cat/bed-headboards-legboards.jpg";
@@ -32,4 +35,19 @@ export const CATEGORY_IMAGES: Record<string, string> = {
   "3d-god-statues": gods,
 };
 
-export const categoryImage = (slug: string): string | undefined => CATEGORY_IMAGES[slug];
+type CmsCategory = { slug?: string; name?: string; image?: string };
+const cmsCatModules = import.meta.glob<{ default?: CmsCategory } & CmsCategory>(
+  "/content/categories/*.json",
+  { eager: true },
+);
+
+const CMS_CATEGORY_IMAGES: Record<string, string> = {};
+Object.entries(cmsCatModules).forEach(([path, mod]) => {
+  const data = mod.default ?? mod;
+  if (!data?.image) return;
+  const key = data.slug || path.split("/").pop()?.replace(/\.json$/i, "");
+  if (key) CMS_CATEGORY_IMAGES[key] = data.image;
+});
+
+export const categoryImage = (slug: string, width = 900): string | undefined =>
+  optimizeImg(CMS_CATEGORY_IMAGES[slug] || CATEGORY_IMAGES[slug], width);

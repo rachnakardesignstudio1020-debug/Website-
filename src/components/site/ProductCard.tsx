@@ -17,72 +17,33 @@ export function ProductCard({ category, product }: { category: Category; product
     url: siteUrl(href),
     isCustom: product.isCustom,
   });
-  const ref = useRef<HTMLElement>(null);
-  const qxRef = useRef<((v: number) => void) | null>(null);
-  const qyRef = useRef<((v: number) => void) | null>(null);
-  const qzRef = useRef<((v: number) => void) | null>(null);
   const imgWrapRef = useRef<HTMLAnchorElement>(null);
-  const img = optimizeImg(product.image, 800) || categoryImage(category.slug);
+  const img = optimizeImg(product.image || categoryImage(category.slug), 800);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    qxRef.current = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: "expo.out" });
-    qyRef.current = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "expo.out" });
-    qzRef.current = gsap.quickTo(el, "y", { duration: 0.6, ease: "expo.out" });
-  }, []);
-
-  // Cinematic unveiling: cover panel slides up, image scales/blurs in.
   useEffect(() => {
     const root = imgWrapRef.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const cover = root.querySelector<HTMLElement>("[data-pc-cover]");
-    const image = root.querySelector<HTMLElement>("[data-pc-img]");
-    if (!cover || !image) return;
+    if (!cover) return;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: root, start: "top 88%", once: true },
-        defaults: { ease: "expo.out" },
-      });
-      tl.fromTo(cover, { yPercent: 0 }, { yPercent: -101, duration: 1.2 }).fromTo(
-        image,
-        { scale: 1.35, filter: "blur(10px)" },
-        { scale: 1, filter: "blur(0px)", duration: 1.4 },
-        "<",
+      gsap.fromTo(
+        cover,
+        { yPercent: 0 },
+        {
+          yPercent: -101,
+          duration: 0.9,
+          ease: "expo.out",
+          scrollTrigger: { trigger: root, start: "top 90%", once: true },
+        },
       );
     }, root);
     return () => ctx.revert();
   }, []);
 
-  const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    qyRef.current?.((0.5 - py) * 10);
-    qxRef.current?.((px - 0.5) * 12);
-    qzRef.current?.(-6);
-    el.style.setProperty("--mx", `${px * 100}%`);
-    el.style.setProperty("--my", `${py * 100}%`);
-  };
-  const onLeave = () => {
-    qxRef.current?.(0);
-    qyRef.current?.(0);
-    qzRef.current?.(0);
-  };
-
   return (
-    <article
-      ref={ref}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      style={{ perspective: 1100 }}
-      className="rk-tilt group relative flex flex-col rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm overflow-hidden hover:shadow-[var(--shadow-copper)] hover:border-copper/60"
-    >
+    <article className="group relative flex flex-col rounded-2xl border border-border/60 bg-card/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-copper)] hover:border-copper/60">
       <Link
         ref={imgWrapRef}
         to="/products/$category/$product"
@@ -91,20 +52,17 @@ export function ProductCard({ category, product }: { category: Category; product
       >
         {img && (!product.isCustom || Boolean(product.image)) ? (
           <img
-            data-pc-img
             src={img}
             alt={product.name}
             loading="lazy"
             decoding="async"
-            width={1280}
-            height={960}
-            className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
-            style={{ willChange: "transform, filter" }}
+            width={800}
+            height={600}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
           <div
-            data-pc-img
-            className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+            className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105"
             style={{
               background: product.isCustom
                 ? "linear-gradient(135deg, oklch(0.22 0.022 50), oklch(0.30 0.04 55))"
@@ -116,7 +74,6 @@ export function ProductCard({ category, product }: { category: Category; product
             </div>
           </div>
         )}
-        {/* Sliding cover veil — luxurious unveiling */}
         <span
           aria-hidden
           data-pc-cover
@@ -126,19 +83,13 @@ export function ProductCard({ category, product }: { category: Category; product
               "linear-gradient(180deg, oklch(0.62 0.085 55) 0%, oklch(0.15 0.018 50) 100%)",
           }}
         />
-        {/* dark gradient for label legibility */}
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-walnut-deep/40 via-transparent to-transparent"
         />
-        {/* shine sweep */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -inset-x-1/2 -top-1/2 h-[200%] w-[60%] rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[260%] transition-all duration-[1100ms] ease-out"
-        />
       </Link>
 
-      <div className="rk-tilt-inner flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-lg leading-snug text-cream">
             <Link

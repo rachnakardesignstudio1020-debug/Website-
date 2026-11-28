@@ -1,10 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.png";
+import { optimizeImg } from "@/lib/catalogue";
 
-// Devanagari clusters (e.g. क + ा) must stay together. JS string split("")
-// breaks code units, separating vowel signs from their consonant. Use
-// Intl.Segmenter for proper grapheme clusters with a code-point fallback.
 function splitGraphemes(s: string): string[] {
   const Seg = (Intl as unknown as { Segmenter?: typeof Intl.Segmenter }).Segmenter;
   if (Seg) {
@@ -13,16 +11,6 @@ function splitGraphemes(s: string): string[] {
   }
   return Array.from(s);
 }
-
-/**
- * Cinematic intro:
- *  1. Black/gradient veil
- *  2. Logo scales 0 → 1 with glow + subtle rotate
- *  3. Logo morphs (FLIP) into the header logo position
- *  4. Nav + hero fade in, video starts; veil dissolves
- *
- * Plays on every hard load (no session lock — request from user).
- */
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -34,6 +22,7 @@ export function Preloader() {
   const word = useRef<HTMLDivElement>(null);
   const tagline = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(true);
+  const logoSrc = optimizeImg(logoAssetSrc, 420) ?? logoAssetSrc;
 
   useIso(() => {
     if (!active) return;
@@ -48,6 +37,7 @@ export function Preloader() {
     const finish = () => {
       document.body.classList.remove("rk-logo-cloak");
       document.body.style.overflow = "";
+      (window as unknown as { __rkIntroDone?: boolean }).__rkIntroDone = true;
       window.dispatchEvent(new CustomEvent("rk:intro-done"));
       setActive(false);
     };
@@ -61,70 +51,55 @@ export function Preloader() {
       const chars = word.current?.querySelectorAll<HTMLElement>("[data-char]") ?? [];
       const tl = gsap.timeline({
         defaults: { ease: "power3.out" },
-        delay: 0.2,
+        delay: 0.05,
         onComplete: finish,
       });
 
-      tl.set(logo.current, { scale: 0.15, opacity: 0, rotate: -14, filter: "blur(20px)" })
-        .set(ring.current, { scale: 0.3, opacity: 0, rotate: -45 })
-        .set(chars, { yPercent: 110, opacity: 0 })
-        .set(tagline.current, { opacity: 0, y: 14, letterSpacing: "0.6em" })
-        // Ring carves first — like a CNC bit tracing
+      tl.set(logo.current, { scale: 0.4, opacity: 0, rotate: -10 })
+        .set(ring.current, { scale: 0.4, opacity: 0, rotate: -35 })
+        .set(chars, { yPercent: 105, opacity: 0 })
+        .set(tagline.current, { opacity: 0, y: 10 })
         .to(ring.current, {
           opacity: 1,
           scale: 1,
           rotate: 0,
-          duration: 1.0,
+          duration: 0.65,
           ease: "expo.out",
         })
-        // Logo lifts in
         .to(
           logo.current,
           {
             opacity: 1,
             scale: 1,
             rotate: 0,
-            filter: "blur(0px)",
-            duration: 1.0,
+            duration: 0.65,
             ease: "expo.out",
           },
-          "-=0.7",
+          "-=0.45",
         )
-        .to(
-          logo.current,
-          {
-            boxShadow: "0 0 90px oklch(0.80 0.075 70 / 0.55)",
-            duration: 0.45,
-          },
-          "<+0.2",
-        )
-        // Devanagari word reveals char-by-char
         .to(
           chars,
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.85,
+            duration: 0.55,
             ease: "expo.out",
-            stagger: 0.06,
+            stagger: 0.04,
           },
-          "-=0.55",
+          "-=0.35",
         )
-        // Tagline tracking-in
         .to(
           tagline.current,
           {
             opacity: 1,
             y: 0,
-            letterSpacing: "0.42em",
-            duration: 0.9,
+            duration: 0.5,
             ease: "expo.out",
           },
-          "-=0.5",
+          "-=0.35",
         )
-        .to({}, { duration: 0.5 })
+        .to({}, { duration: 0.25 })
         .add(() => {
-          // FLIP morph into header logo
           const target = document.querySelector<HTMLElement>("[data-header-logo]");
           const src = logo.current;
           if (!target || !src) return;
@@ -141,36 +116,33 @@ export function Preloader() {
             y: dy,
             scaleX: sx,
             scaleY: sy,
-            boxShadow: "0 0 0 oklch(0.80 0.075 70 / 0)",
-            duration: 1.0,
+            duration: 0.7,
             ease: "expo.inOut",
           });
-          // Word + ring + tagline fade out as logo morphs
           gsap.to([word.current, ring.current, tagline.current], {
             opacity: 0,
-            y: -14,
-            filter: "blur(8px)",
-            duration: 0.55,
+            y: -12,
+            duration: 0.35,
             ease: "power2.in",
           });
           gsap.to(veil.current, {
             autoAlpha: 0,
-            duration: 0.7,
+            duration: 0.45,
             ease: "power2.out",
-            delay: 0.45,
+            delay: 0.25,
           });
-          // Reveal the real header logo as the morph completes
           gsap.to(target, {
             opacity: 1,
             y: 0,
-            duration: 0.5,
+            duration: 0.35,
             ease: "power2.out",
-            delay: 0.85,
+            delay: 0.55,
             onStart: () => document.body.classList.remove("rk-logo-cloak"),
           });
         })
-        .to({}, { duration: 1.2 });
+        .to({}, { duration: 0.85 });
     }, root);
+
     return () => {
       ctx.revert();
       document.body.style.overflow = "";
@@ -191,7 +163,6 @@ export function Preloader() {
         className="absolute inset-0 bg-[oklch(0.08_0.012_50)]"
         style={{ backgroundImage: "var(--gradient-hero)" }}
       />
-      {/* Carving ring — animated CNC bit trace */}
       <div
         ref={ring}
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] rounded-full"
@@ -201,12 +172,11 @@ export function Preloader() {
           WebkitMask:
             "radial-gradient(circle, transparent 58%, #000 60%, #000 62%, transparent 64%)",
           mask: "radial-gradient(circle, transparent 58%, #000 60%, #000 62%, transparent 64%)",
-          filter: "blur(0.5px)",
         }}
       />
       <img
         ref={logo}
-        src={logoAssetSrc}
+        src={logoSrc}
         alt="Rachnakar Design Studio logo"
         loading="eager"
         decoding="async"
@@ -214,14 +184,13 @@ export function Preloader() {
         draggable={false}
         style={{ transformOrigin: "center center" }}
       />
-      {/* Devanagari title with per-char reveal */}
       <div className="absolute left-1/2 top-[calc(50%+150px)] sm:top-[calc(50%+190px)] -translate-x-1/2 text-center">
         <div
           ref={word}
           className="font-devnag text-copper-light text-5xl sm:text-6xl leading-none flex overflow-hidden"
         >
           {splitGraphemes("रचनाकार").map((c, i) => (
-            <span key={i} data-char className="inline-block" style={{ willChange: "transform" }}>
+            <span key={i} data-char className="inline-block">
               {c}
             </span>
           ))}

@@ -180,43 +180,46 @@ function ProductPage() {
       <section className="container-page pb-32 border-t border-border/40 pt-20">
         <h2 className="font-display text-3xl text-cream mb-8">More in {category.name}</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {related.map((p: Product) => (
-            <Link
-              key={p.slug}
-              to="/products/$category/$product"
-              params={{ category: category.slug, product: p.slug }}
-              className="group rounded-2xl border border-border/60 bg-card/40 overflow-hidden hover:border-copper/60 transition-colors"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-walnut">
-                {img && !p.isCustom ? (
-                  <img
-                    src={img}
-                    alt={p.name}
-                    loading="lazy"
-                    decoding="async"
-                    width={1280}
-                    height={960}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <div
-                    className="h-full w-full grid place-items-center text-copper-light/30 font-display text-5xl"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, oklch(0.28 0.035 55), oklch(0.18 0.022 50))",
-                    }}
-                  >
-                    {p.isCustom ? "✦" : p.name.slice(0, 1)}
-                  </div>
-                )}
-              </div>
-              <div className="p-4">
-                <div className="font-display text-cream group-hover:text-copper-light transition-colors">
-                  {p.name}
+                    {related.map((p: Product) => {
+            const relImg = optimizeImg(p.image, 800) || categoryImage(category.slug);
+            return (
+              <Link
+                key={p.slug}
+                to="/products/$category/$product"
+                params={{ category: category.slug, product: p.slug }}
+                className="group rounded-2xl border border-border/60 bg-card/40 overflow-hidden hover:border-copper/60 transition-colors"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-walnut">
+                  {relImg && (!p.isCustom || Boolean(p.image)) ? (
+                    <img
+                      src={relImg}
+                      alt={p.name}
+                      loading="lazy"
+                      decoding="async"
+                      width={1280}
+                      height={960}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div
+                      className="h-full w-full grid place-items-center text-copper-light/30 font-display text-5xl"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, oklch(0.28 0.035 55), oklch(0.18 0.022 50))",
+                      }}
+                    >
+                      {p.isCustom ? "✦" : p.name.slice(0, 1)}
+                    </div>
+                  )}
                 </div>
-              </div>
-            </Link>
-          ))}
+                <div className="p-4">
+                  <div className="font-display text-cream group-hover:text-copper-light transition-colors">
+                    {p.name}
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </>

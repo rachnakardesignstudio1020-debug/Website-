@@ -465,7 +465,6 @@ export function optimizeImg(src?: string, width = 900): string | undefined {
   }
   return src;
 }
-
 export const findCategory = (slug: string) =>
   CATEGORIES.find((c) => c.slug === slug);
 

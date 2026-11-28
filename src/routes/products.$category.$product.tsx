@@ -44,7 +44,7 @@ function ProductPage() {
   });
 
   const related = category.products.filter((p: Product) => p.slug !== product.slug).slice(0, 4);
-  const img = categoryImage(category.slug);
+  const img = optimizeImg(product.image, 1280) || categoryImage(category.slug);
   const img = optimizeImg(product.image, 1280) || categoryImage(category.slug);
   return (
     <>
@@ -101,16 +101,28 @@ function ProductPage() {
               )}
             </div>
             <div className="grid grid-cols-3 gap-4">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="aspect-square rounded-2xl border border-border/60 bg-card/40 grid place-items-center text-copper-light/30 font-display text-3xl"
-                >
-                  0{i + 1}
-                </div>
-              ))}
+              {[0, 1, 2].map((i) => {
+                const extra = optimizeImg(product.gallery?.[i], 600);
+                return (
+                  <div
+                    key={i}
+                    className="relative aspect-square rounded-2xl border border-border/60 bg-card/40 overflow-hidden grid place-items-center text-copper-light/30 font-display text-3xl"
+                  >
+                    {extra ? (
+                      <img
+                        src={extra}
+                        alt={`${product.name} view ${i + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      `0${i + 1}`
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          </div>
 
           {/* Info */}
           <div className="lg:sticky lg:top-28 self-start">

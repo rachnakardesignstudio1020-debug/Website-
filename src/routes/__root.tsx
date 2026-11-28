@@ -6,10 +6,7 @@ import { reportClientError } from "../lib/error-reporting";
 import { Preloader } from "../components/site/Preloader";
 import { Header } from "../components/site/Header";
 import { FullscreenMenu } from "../components/site/Menu";
-import { Cursor } from "../components/site/Cursor";
 import { Footer } from "../components/site/Footer";
-import { SmoothScroll } from "../components/motion/SmoothScroll";
-import { ParticleTrail } from "../components/motion/ParticleTrail";
 import { ScrollProgress } from "../components/motion/ScrollProgress";
 
 function NotFoundComponent() {
@@ -85,9 +82,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-background text-foreground">
         <Preloader />
-        <SmoothScroll />
-        <ParticleTrail />
-        <Cursor />
         <ScrollProgress />
         <Header onOpenMenu={() => setMenuOpen(true)} />
         <FullscreenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />

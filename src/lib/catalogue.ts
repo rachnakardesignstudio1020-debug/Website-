@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced" | "Master";
 
 export type Product = {
@@ -11,8 +13,10 @@ export type Product = {
   featured?: boolean;
   material?: string;
   tags?: string[];
+  image?: string;
+  gallery?: string[];
+  price?: string;
 };
-
 export type Category = {
   slug: string;
   name: string;

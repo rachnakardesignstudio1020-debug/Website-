@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { findProduct, type Product } from "@/lib/catalogue";
+import { findProduct, optimizeImg, type Product } from "@/lib/catalogue";
 import { productBuyUrl, siteUrl } from "@/lib/whatsapp";
 import { categoryImage } from "@/lib/category-images";
 
@@ -45,7 +45,7 @@ function ProductPage() {
 
   const related = category.products.filter((p: Product) => p.slug !== product.slug).slice(0, 4);
   const img = categoryImage(category.slug);
-
+  const img = optimizeImg(product.image, 1280) || categoryImage(category.slug);
   return (
     <>
       <section className="container-page pt-32 pb-16">

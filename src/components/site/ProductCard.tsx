@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { Category, Product } from "@/lib/catalogue";
+import { optimizeImg, type Category, type Product } from "@/lib/catalogue";
 import { productBuyUrl, siteUrl } from "@/lib/whatsapp";
 import { categoryImage } from "@/lib/category-images";
 
@@ -21,7 +21,7 @@ export function ProductCard({ category, product }: { category: Category; product
   const qxRef = useRef<((v: number) => void) | null>(null);
   const qyRef = useRef<((v: number) => void) | null>(null);
   const qzRef = useRef<((v: number) => void) | null>(null);
-  const imgWrapRef = useRef<HTMLAnchorElement>(null);
+  const img = optimizeImg(product.image, 800) || categoryImage(category.slug);
   const img = categoryImage(category.slug);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export function ProductCard({ category, product }: { category: Category; product
       className="rk-tilt group relative flex flex-col rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm overflow-hidden hover:shadow-[var(--shadow-copper)] hover:border-copper/60"
     >
       <Link
-        ref={imgWrapRef}
+        {img && (!product.isCustom || Boolean(product.image)) ? (
         to="/products/$category/$product"
         params={{ category: category.slug, product: product.slug }}
         className="block aspect-[4/3] overflow-hidden bg-walnut relative"

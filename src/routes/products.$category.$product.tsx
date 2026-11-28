@@ -45,7 +45,8 @@ function ProductPage() {
 
   const related = category.products.filter((p: Product) => p.slug !== product.slug).slice(0, 4);
   const img = optimizeImg(product.image, 1280) || categoryImage(category.slug);
-  const img = optimizeImg(product.image, 1280) || categoryImage(category.slug);
+  const showMainImg = Boolean(img && (!product.isCustom || product.image));
+
   return (
     <>
       <section className="container-page pt-32 pb-16">
@@ -75,7 +76,7 @@ function ProductPage() {
             <div
               className="relative aspect-[4/3] rounded-3xl border border-border/60 overflow-hidden grid place-items-center bg-walnut"
               style={
-                img && !product.isCustom
+                showMainImg
                   ? undefined
                   : {
                       background: product.isCustom
@@ -84,7 +85,7 @@ function ProductPage() {
                     }
               }
             >
-              {img && !product.isCustom ? (
+              {showMainImg && img ? (
                 <img
                   src={img}
                   alt={product.name}
@@ -123,6 +124,7 @@ function ProductPage() {
                 );
               })}
             </div>
+          </div>
 
           {/* Info */}
           <div className="lg:sticky lg:top-28 self-start">
@@ -180,7 +182,7 @@ function ProductPage() {
       <section className="container-page pb-32 border-t border-border/40 pt-20">
         <h2 className="font-display text-3xl text-cream mb-8">More in {category.name}</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    {related.map((p: Product) => {
+          {related.map((p: Product) => {
             const relImg = optimizeImg(p.image, 800) || categoryImage(category.slug);
             return (
               <Link

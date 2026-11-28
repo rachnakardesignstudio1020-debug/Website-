@@ -455,7 +455,12 @@ Object.entries(cmsModules).forEach(([path, mod]) => {
 
 export function optimizeImg(src?: string, width = 900): string | undefined {
   if (!src) return undefined;
-  if (import.meta.env.PROD && src.startsWith("/uploads/")) {
+  if (
+    import.meta.env.PROD &&
+    src.startsWith("/") &&
+    !src.startsWith("/.netlify/images") &&
+    !src.endsWith(".svg")
+  ) {
     return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&q=80`;
   }
   return src;

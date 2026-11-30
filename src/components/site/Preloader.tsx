@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.png";
+import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.webp";
 import { optimizeImg } from "@/lib/catalogue";
 
 function splitGraphemes(s: string): string[] {

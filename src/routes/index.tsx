@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroVideo } from "@/components/site/HeroVideo";
-import { CATEGORIES } from "@/lib/catalogue";
+import { CATEGORIES, optimizeImg } from "@/lib/catalogue";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -13,6 +13,14 @@ import workPanel from "@/assets/work-panel.jpg";
 import workSign from "@/assets/work-sign.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Paste your exact Google Business share & review links here anytime:
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Rachnakar+Design+Studio+Baner+Pune";
+const GOOGLE_REVIEW_URL =
+  "https://www.google.com/search?q=Rachnakar+Design+Studio+Baner+Pune+reviews";
+const GOOGLE_MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=Rachnakar%20Design%20Studio%20Baner%20Pune&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -108,13 +116,10 @@ function Home() {
           .to(ctas, { opacity: 1, y: 0, stagger: 0.08, duration: 0.7 }, "-=0.5");
       };
 
-      // Wait for intro handoff before revealing hero
       const onDone = () => begin();
       window.addEventListener("rk:intro-done", onDone, { once: true });
-      // Fallback in case the intro was skipped (reduced motion / already done)
       const fallback = setTimeout(begin, 3500);
 
-      // Hero parallax on scroll
       const video = root.querySelector("video, img");
       if (video && !reduce) {
         gsap.to(video, {
@@ -124,26 +129,6 @@ function Home() {
         });
       }
 
-      // Mouse parallax (desktop only)
-      if (window.matchMedia("(pointer: fine)").matches && !reduce) {
-        const layers = root.querySelectorAll<HTMLElement>("[data-parallax]");
-        const onMove = (e: PointerEvent) => {
-          const cx = window.innerWidth / 2,
-            cy = window.innerHeight / 2;
-          const nx = (e.clientX - cx) / cx;
-          const ny = (e.clientY - cy) / cy;
-          layers.forEach((l) => {
-            const d = Number(l.dataset.parallax) || 12;
-            gsap.to(l, { x: nx * d, y: ny * d, duration: 0.8, ease: "expo.out" });
-          });
-        };
-        window.addEventListener("pointermove", onMove, { passive: true });
-        return () => {
-          window.removeEventListener("pointermove", onMove);
-          window.removeEventListener("rk:intro-done", onDone);
-          clearTimeout(fallback);
-        };
-      }
       return () => {
         window.removeEventListener("rk:intro-done", onDone);
         clearTimeout(fallback);
@@ -160,7 +145,7 @@ function Home() {
         className="relative min-h-[100svh] flex items-end pt-20 pb-16 sm:pb-24 overflow-hidden"
       >
         <HeroVideo />
-        <div className="container-page relative z-10 grid gap-8" data-parallax="14">
+        <div className="container-page relative z-10 grid gap-8">
           <span
             data-hero-eyebrow
             className="text-[0.7rem] sm:text-xs tracking-[0.42em] uppercase text-copper-light/85"
@@ -378,7 +363,7 @@ function Home() {
         </Reveal>
       </section>
 
-      {/* CONTACT */}
+      {/* CONTACT & GOOGLE MAPS */}
       <section id="contact" className="container-page py-24 sm:py-32 border-t border-border/40">
         <Reveal variant="perspective">
           <SectionLead eyebrow="Contact" title="Tell us about your project." />
@@ -394,18 +379,59 @@ function Home() {
           <RevealItem variant="fade-up">
             <InfoCard
               label="Email"
-              value="hello@rachnakar.studio"
-              href="mailto:hello@rachnakar.studio"
+              value="hello@rachnakardesignstudio.com"
+              href="mailto:hello@rachnakardesignstudio.com"
             />
           </RevealItem>
           <RevealItem variant="fade-up">
             <InfoCard
               label="Studio"
               value="Baner, Pune · Maharashtra, India"
-              href="https://maps.google.com/?q=Baner+Pune"
+              href={GOOGLE_MAPS_URL}
             />
           </RevealItem>
         </Reveal>
+
+        {/* Google Location & Review Action Buttons */}
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-copper text-walnut-deep px-6 py-3 text-sm font-medium hover:bg-copper-light transition-colors"
+          >
+            <span>📍</span>
+            <span>Open Studio in Google Maps</span>
+          </a>
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-copper/70 bg-card/50 px-6 py-3 text-sm font-medium text-copper-light hover:bg-copper hover:text-walnut-deep transition-colors"
+          >
+            <span>★</span>
+            <span>Review Us on Google</span>
+          </a>
+          <a
+            href="https://www.instagram.com/rachnakardesignstudio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-border/70 px-6 py-3 text-sm text-cream/85 hover:border-copper-light hover:text-copper-light transition-colors"
+          >
+            <span>Instagram</span>
+          </a>
+        </div>
+
+        {/* Embedded Google Map */}
+        <div className="mt-8 rounded-3xl border border-border/60 bg-card/40 overflow-hidden h-[300px] sm:h-[360px]">
+          <iframe
+            title="Rachnakar Design Studio Baner Pune Map"
+            src={GOOGLE_MAPS_EMBED_URL}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-full border-0"
+          />
+        </div>
       </section>
     </>
   );
@@ -444,7 +470,7 @@ function InfoCard({ label, value, href }: { label: string; value: string; href: 
       <span className="text-[0.65rem] uppercase tracking-[0.32em] text-copper-light/80">
         {label}
       </span>
-      <div className="mt-3 font-display text-2xl text-cream group-hover:text-copper-light transition-colors">
+      <div className="mt-3 font-display text-xl sm:text-2xl text-cream group-hover:text-copper-light transition-colors break-words">
         {value}
       </div>
     </a>
@@ -466,86 +492,4 @@ function WorkGrid() {
       figures.forEach((fig, i) => {
         const img = fig.querySelector<HTMLElement>("[data-work-img]");
         const caption = fig.querySelector<HTMLElement>("[data-work-cap]");
-        const cover = fig.querySelector<HTMLElement>("[data-work-cover]");
-
-        // Entry: cover panel slides off, image scales down, caption rises
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: fig, start: "top 85%", once: true },
-          defaults: { ease: "expo.out" },
-        });
-        tl.fromTo(cover, { yPercent: 0 }, { yPercent: -101, duration: 1.4, delay: i * 0.12 })
-          .fromTo(
-            img,
-            { scale: 1.4, filter: "blur(8px)" },
-            { scale: 1, filter: "blur(0px)", duration: 1.6 },
-            "<",
-          )
-          .fromTo(caption, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.7");
-
-        // Continuous parallax on the image
-        if (img) {
-          gsap.to(img, {
-            yPercent: -10,
-            ease: "none",
-            scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true },
-          });
-        }
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <div ref={ref} className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {works.map((w) => (
-        <figure
-          key={w.title}
-          data-work-figure
-          className="group relative overflow-hidden rounded-2xl border border-border/60 bg-walnut"
-        >
-          <div className="aspect-[4/5] overflow-hidden">
-            <img
-              data-work-img
-              src={w.src}
-              alt={w.title}
-              loading="lazy"
-              decoding="async"
-              width={1024}
-              height={1280}
-              className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
-              style={{ willChange: "transform, filter" }}
-            />
-          </div>
-          {/* Sliding cover veil — gives a luxurious unveiling */}
-          <span
-            aria-hidden
-            data-work-cover
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, oklch(0.62 0.085 55) 0%, oklch(0.15 0.018 50) 100%)",
-            }}
-          />
-          {/* Hover glow */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-            style={{
-              background:
-                "radial-gradient(500px circle at 50% 80%, oklch(0.80 0.075 70 / 0.18), transparent 60%)",
-            }}
-          />
-          <figcaption
-            data-work-cap
-            className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-walnut-deep/95 to-transparent"
-          >
-            <span className="text-[0.6rem] uppercase tracking-[0.28em] text-copper-light/80">
-              {w.tag}
-            </span>
-            <div className="font-display text-cream text-lg">{w.title}</div>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
+        const cover = fig.queryS

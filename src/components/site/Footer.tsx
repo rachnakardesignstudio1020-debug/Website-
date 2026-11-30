@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
-import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.png";
+import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.webp";
 
 function Icon({ d, size = 16 }: { d: string; size?: number }) {
   return (

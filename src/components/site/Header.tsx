@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.png";
+import logoAssetSrc from "@/assets/RACHNAKAR LOGO-2.webp";
 import { MenuButton } from "./Menu";
 
 export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
